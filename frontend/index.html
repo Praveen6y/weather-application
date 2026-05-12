@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="weather-card">
+            <header>
+                <div class="search-box">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                    <i class="ph ph-crosshair location-btn" id="location-btn" title="Use Current Location"></i>
+                </div>
+            </header>
+
+            <div class="error-message" id="error-message">
+                <p>City not found. Please try again.</p>
+            </div>
+
+            <main class="weather-info" id="weather-info">
+                <div class="tabs-container" id="tabs-container" style="display: none;">
+                    <button class="tab-btn active" id="btn-current">Current</button>
+                    <button class="tab-btn" id="btn-forecast">Forecast</button>
+                </div>
+
+                <div id="tab-current" class="tab-content active">
+                    <div class="main-temp-container">
+                        <img src="" alt="Weather Icon" id="weather-icon" class="weather-icon-img" style="display: none;">
+                        <i class="ph ph-cloud-sun default-icon" id="default-icon"></i>
+                        <h1 class="temperature"><span id="temp-val">--</span>°<span class="unit">C</span></h1>
+                        <h2 class="condition" id="condition-val">Enter a city to begin</h2>
+                        <h3 class="location" id="location-val"></h3>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-box">
+                            <i class="ph ph-drop"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity-val">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail-box">
+                            <i class="ph ph-wind"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Speed</span>
+                                <span class="detail-value" id="wind-val">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="detail-box">
+                            <i class="ph ph-sun"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">UV Index</span>
+                                <span class="detail-value" id="uv-val">--</span>
+                            </div>
+                        </div>
+                        <div class="detail-box">
+                            <i class="ph ph-sun-horizon"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Sunrise</span>
+                                <span class="detail-value" id="sunrise-val">--</span>
+                            </div>
+                        </div>
+                        <div class="detail-box">
+                            <i class="ph ph-moon-stars"></i>
+                            <div class="detail-info">
+                                <span class="detail-label">Sunset</span>
+                                <span class="detail-value" id="sunset-val">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-forecast" class="tab-content">
+                    <div class="forecast-container" id="forecast-container">
+                        <div class="table-responsive">
+                            <table class="forecast-table">
+                                <tbody id="forecast-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
