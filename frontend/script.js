@@ -123,7 +123,7 @@ async function fetchWeatherByCoords(lat, lon) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/weather-by-coords?lat=${lat}&lon=${lon}`
+            `https://weather-backend-k3pd.onrender.com/weather-by-coords?lat=${lat}&lon=${lon}`
         );
 
         const weatherData = await response.json();
