@@ -87,7 +87,7 @@ async function fetchWeatherByCity(city) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/weather/${city}`
+            `https://weather-backend-k3pd.onrender.com/weather/${city}`
         );
 
         const data = await response.json();
